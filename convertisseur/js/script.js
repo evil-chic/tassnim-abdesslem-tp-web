@@ -19,8 +19,11 @@ function convertir() {
     cancelAnimationFrame(animation);
     const valeur = parseFloat(montant.value);
 
-    if (montant.value === "") {
-        erreur.textContent = "";
+    if (montant.validity.badInput || montant.value === "") {
+        erreur.textContent = montant.validity.badInput
+            ? "Veuillez saisir un nombre valide."
+            : "";
+
         resultat.textContent = "";
         tauxChange.textContent = "";
         copier.hidden = true;
@@ -47,6 +50,13 @@ function convertir() {
         tauxActuel.toFixed(4) + " " + arrivee.value;
 }
 montant.addEventListener("input", convertir);
+montant.addEventListener("blur", function () {
+    if (montant.validity.badInput) {
+        erreur.textContent = "Veuillez saisir un nombre valide.";
+    } else if (montant.value === "") {
+        erreur.textContent = "Veuillez saisir un montant.";
+    }
+});
 
 depart.addEventListener("change", convertir);
 
@@ -240,14 +250,316 @@ async function chargerTaux() {
 chargerTaux();
 setInterval(chargerTaux, 86400000);
 const courbe = document.getElementById("courbe");
+const contexte = courbe.getContext("2d");
 const paireDevises = document.getElementById("paireDevises");
 const variation = document.getElementById("variation");
 const messageGraphique = document.getElementById("messageGraphique");
+const infoTaux = document.getElementById("infoTaux");
 const boutonsPeriodes = document.querySelectorAll(".periodes button");
+const zone = courbe.parentElement;
 
-let graphique;
 let periode = 30;
+let points = [];
+let animationGraphique;
 let requeteGraphique;
+let progressionCourbe = 1;
+let selection = -1;
+
+function dessinerGraphique() {
+    const largeur = zone.clientWidth;
+    const hauteur = zone.clientHeight;
+    const densite = window.devicePixelRatio || 1;
+
+    if (largeur < 100 || hauteur < 80) {
+        return;
+    }
+
+    const pixelsX = Math.round(largeur * densite);
+    const pixelsY = Math.round(hauteur * densite);
+
+    if (courbe.width !== pixelsX || courbe.height !== pixelsY) {
+        courbe.width = pixelsX;
+        courbe.height = pixelsY;
+    }
+
+    contexte.setTransform(densite, 0, 0, densite, 0, 0);
+    contexte.clearRect(0, 0, largeur, hauteur);
+
+    if (points.length < 2) {
+        return;
+    }
+
+    const valeurs = points.map(point => point.rate);
+    const maximum = Math.max(...valeurs);
+    const minimum = Math.min(...valeurs);
+
+    const marge = (maximum - minimum) * 0.1 || maximum * 0.01;
+
+    const haut = maximum + marge;
+    const bas = minimum - marge;
+
+    const gauche = 5;
+    const droite = largeur - 72;
+    const sommet = 15;
+    const fond = hauteur - 30;
+
+    const premiereDate = Date.parse(points[0].date);
+    const derniereDate = Date.parse(points[points.length - 1].date);
+
+    function positionX(point) {
+        return gauche +
+            (Date.parse(point.date) - premiereDate) /
+            (derniereDate - premiereDate) *
+            (droite - gauche);
+    }
+
+    function positionY(valeur) {
+        return fond -
+            (valeur - bas) / (haut - bas) *
+            (fond - sommet);
+    }
+
+    contexte.font = "12px Arial";
+    contexte.fillStyle = "#F3E9D2";
+    contexte.strokeStyle = "rgba(212, 175, 118, 0.15)";
+    contexte.lineWidth = 1;
+    contexte.textAlign = "left";
+
+    for (let i = 0; i <= 4; i++) {
+        const niveau = bas + (haut - bas) * i / 4;
+        const y = positionY(niveau);
+
+        contexte.beginPath();
+        contexte.moveTo(gauche, y);
+        contexte.lineTo(droite, y);
+        contexte.stroke();
+
+        contexte.fillText(
+            niveau.toLocaleString("fr-FR", {
+                maximumFractionDigits: 6
+            }),
+            droite + 7,
+            y + 4,
+            62
+        );
+    }
+
+    const nombreDates = Math.min(
+        points.length,
+        largeur < 350 ? 3 : 5
+    );
+
+    for (let i = 0; i < nombreDates; i++) {
+        const index = Math.round(
+            i * (points.length - 1) / (nombreDates - 1)
+        );
+
+        const date = new Date(points[index].date);
+
+        const texte = date.toLocaleDateString("fr-FR", {
+            day: "2-digit",
+            month: "2-digit",
+            timeZone: "UTC"
+        });
+
+        contexte.textAlign = i === 0
+            ? "left"
+            : i === nombreDates - 1
+                ? "right"
+                : "center";
+
+        contexte.fillText(
+            texte,
+            positionX(points[index]),
+            hauteur - 7
+        );
+    }
+
+    contexte.save();
+
+    contexte.beginPath();
+    contexte.rect(0, 0, largeur * progressionCourbe, hauteur);
+    contexte.clip();
+
+    contexte.beginPath();
+
+    contexte.moveTo(
+        positionX(points[0]),
+        positionY(points[0].rate)
+    );
+
+    for (let i = 1; i < points.length; i++) {
+        contexte.lineTo(
+            positionX(points[i]),
+            positionY(points[i].rate)
+        );
+    }
+
+    contexte.strokeStyle = "#E8BE7B";
+    contexte.lineWidth = 2.5;
+    contexte.lineJoin = "round";
+    contexte.lineCap = "round";
+    contexte.stroke();
+
+    contexte.lineTo(droite, fond);
+    contexte.lineTo(gauche, fond);
+    contexte.closePath();
+
+    const degrade = contexte.createLinearGradient(
+        0, sommet, 0, fond
+    );
+
+    degrade.addColorStop(0, "rgba(212, 175, 118, 0.45)");
+    degrade.addColorStop(1, "rgba(212, 175, 118, 0)");
+
+    contexte.fillStyle = degrade;
+    contexte.fill();
+
+    contexte.restore();
+
+    if (selection >= 0 && selection < points.length) {
+        const point = points[selection];
+
+        const x = positionX(point);
+        const y = positionY(point.rate);
+
+        contexte.beginPath();
+        contexte.moveTo(x, sommet);
+        contexte.lineTo(x, fond);
+
+        contexte.strokeStyle = "rgba(212, 175, 118, 0.4)";
+        contexte.lineWidth = 1;
+        contexte.setLineDash([4, 4]);
+        contexte.stroke();
+        contexte.setLineDash([]);
+
+        contexte.beginPath();
+        contexte.arc(x, y, 5, 0, 2 * Math.PI);
+
+        contexte.fillStyle = "#F3E9D2";
+        contexte.fill();
+
+        contexte.strokeStyle = "#D4AF76";
+        contexte.lineWidth = 2;
+        contexte.stroke();
+    }
+}
+
+function animerGraphique() {
+    cancelAnimationFrame(animationGraphique);
+
+    const debut = performance.now();
+    const duree = 800;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        progressionCourbe = 1;
+        dessinerGraphique();
+        return;
+    }
+
+    function avancer(temps) {
+        const progression = Math.min(
+            Math.max((temps - debut) / duree, 0), 1
+        );
+
+        progressionCourbe = 1 - Math.pow(1 - progression, 3);
+
+        dessinerGraphique();
+
+        if (progression < 1) {
+            animationGraphique = requestAnimationFrame(avancer);
+        }
+    }
+
+    animationGraphique = requestAnimationFrame(avancer);
+}
+
+function afficherPoint(index) {
+    if (points.length === 0) {
+        return;
+    }
+
+    selection = Math.max(
+        0, Math.min(index, points.length - 1)
+    );
+
+    const point = points[selection];
+
+    const date = new Date(point.date).toLocaleDateString(
+        "fr-FR",
+        {
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC"
+        }
+    );
+
+    const valeur = point.rate.toLocaleString("fr-FR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 6
+    });
+
+    infoTaux.textContent = date + " • 1 " +
+        depart.value + " = " + valeur +
+        " " + arrivee.value;
+
+    dessinerGraphique();
+}
+
+function survolerGraphique(event) {
+    if (points.length < 2) {
+        return;
+    }
+
+    const cadre = courbe.getBoundingClientRect();
+
+    const position = (event.clientX - cadre.left - 5) /
+        (cadre.width - 77);
+
+    const debut = Date.parse(points[0].date);
+    const fin = Date.parse(points[points.length - 1].date);
+
+    const dateRecherchee = debut + position * (fin - debut);
+
+    let index = 0;
+
+    for (let i = 1; i < points.length; i++) {
+        const distance = Math.abs(
+            Date.parse(points[i].date) - dateRecherchee
+        );
+
+        const distanceActuelle = Math.abs(
+            Date.parse(points[index].date) - dateRecherchee
+        );
+
+        if (distance < distanceActuelle) {
+            index = i;
+        }
+    }
+
+    afficherPoint(index);
+}
+
+courbe.addEventListener("pointermove", survolerGraphique);
+
+courbe.addEventListener("pointerdown", survolerGraphique);
+
+courbe.addEventListener("pointerleave", function () {
+    afficherPoint(points.length - 1);
+});
+
+courbe.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        afficherPoint(selection - 1);
+    }
+
+    if (event.key === "ArrowRight") {
+        event.preventDefault();
+        afficherPoint(selection + 1);
+    }
+});
 
 async function chargerGraphique() {
     const source = depart.value;
@@ -260,17 +572,21 @@ async function chargerGraphique() {
     const controleur = new AbortController();
     requeteGraphique = controleur;
 
+    cancelAnimationFrame(animationGraphique);
+
     paireDevises.textContent = source + " / " + destination;
+
     variation.textContent = "";
     variation.className = "";
+    infoTaux.textContent = "";
 
-    if (graphique) {
-        graphique.destroy();
-        graphique = null;
-    }
+    points = [];
+    selection = -1;
+    zone.hidden = true;
 
     if (source === destination) {
-        messageGraphique.textContent = "Les deux devises sont identiques.";
+        messageGraphique.textContent =
+            "Les deux devises sont identiques.";
         return;
     }
 
@@ -317,10 +633,13 @@ async function chargerGraphique() {
 
             if (Array.isArray(donnees) && donnees.length >= 2) {
                 try {
-                    localStorage.setItem(cleCache, JSON.stringify({
-                        date: Date.now(),
-                        donnees: donnees
-                    }));
+                    localStorage.setItem(
+                        cleCache,
+                        JSON.stringify({
+                            date: Date.now(),
+                            donnees: donnees
+                        })
+                    );
                 } catch { }
             }
         }
@@ -329,138 +648,47 @@ async function chargerGraphique() {
             return;
         }
 
-        const historiqueTaux = donnees
-            .filter(d => Number.isFinite(d.rate) && d.rate > 0)
+        points = donnees
+            .filter(d =>
+                Number.isFinite(d.rate) &&
+                d.rate > 0 &&
+                Number.isFinite(Date.parse(d.date))
+            )
             .sort((a, b) => a.date.localeCompare(b.date));
 
-        if (historiqueTaux.length < 2) {
+        if (
+            points.length < 2 ||
+            points[0].date === points[points.length - 1].date
+        ) {
             throw new Error();
         }
 
-        const dates = historiqueTaux.map(d =>
-            new Date(d.date).toLocaleDateString("fr-FR", {
-                day: "2-digit",
-                month: "short",
-                timeZone: "UTC"
-            })
-        );
-
-        const valeurs = historiqueTaux.map(d => d.rate);
-
-        const premier = valeurs[0];
-        const dernier = valeurs[valeurs.length - 1];
+        const premier = points[0].rate;
+        const dernier = points[points.length - 1].rate;
 
         const pourcentage = ((dernier - premier) / premier) * 100;
 
-        const contexte = courbe.getContext("2d");
+        const signe = pourcentage > 0
+            ? "↗ +"
+            : pourcentage < 0
+                ? "↘ "
+                : "";
 
-        const degrade = contexte.createLinearGradient(0, 0, 0, 240);
+        variation.textContent = signe +
+            pourcentage.toFixed(2).replace(".", ",") + " %";
 
-        degrade.addColorStop(0, "rgba(212, 175, 118, 0.45)");
-        degrade.addColorStop(1, "rgba(212, 175, 118, 0)");
-
-        graphique = new Chart(contexte, {
-            type: "line",
-
-            data: {
-                labels: dates,
-                datasets: [{
-                    label: source + " / " + destination,
-                    data: valeurs,
-                    borderColor: "#E8BE7B",
-                    backgroundColor: degrade,
-                    borderWidth: 2.5,
-                    fill: true,
-                    tension: 0.35,
-                    pointRadius: 0,
-                    pointHoverRadius: 5,
-                    pointHoverBackgroundColor: "#F2E2CD",
-                    pointHoverBorderColor: "#D4AF76",
-                    pointHoverBorderWidth: 2
-                }]
-            },
-
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-
-                animation: {
-                    duration: 350,
-                    easing: "easeOutQuart"
-                },
-
-                interaction: {
-                    mode: "index",
-                    intersect: false
-                },
-
-                plugins: {
-                    legend: {
-                        display: false
-                    },
-
-                    tooltip: {
-                        backgroundColor: "#21140F",
-                        titleColor: "#D4AF76",
-                        bodyColor: "#F2E2CD",
-                        borderColor: "#D4AF76",
-                        borderWidth: 1,
-                        padding: 12,
-                        cornerRadius: 10,
-                        displayColors: false,
-
-                        callbacks: {
-                            label: function (context) {
-                                return "1 " + source + " = " +
-                                    context.parsed.y.toFixed(5) +
-                                    " " + destination;
-                            }
-                        }
-                    }
-                },
-
-                scales: {
-                    x: {
-                        grid: {
-                            display: false
-                        },
-
-                        ticks: {
-                            color: "#B99A78",
-                            maxTicksLimit: 5,
-                            maxRotation: 0,
-                            font: {
-                                size: 10
-                            }
-                        }
-                    },
-
-                    y: {
-                        position: "right",
-
-                        grid: {
-                            color: "rgba(212, 175, 118, 0.08)"
-                        },
-
-                        ticks: {
-                            color: "#B99A78",
-                            maxTicksLimit: 5,
-                            font: {
-                                size: 10
-                            }
-                        }
-                    }
-                }
-            }
-        });
-
-        variation.textContent =
-            (pourcentage >= 0 ? "↗ +" : "↘ ") +
-            pourcentage.toFixed(2) + " %";
-
-        variation.className = pourcentage >= 0
+        variation.className = pourcentage > 0
             ? "positif"
-            : "negatif";
+            : pourcentage < 0
+                ? "negatif"
+                : "";
+
+        zone.hidden = false;
+
+        progressionCourbe = 0;
+
+        afficherPoint(points.length - 1);
+        animerGraphique();
 
         messageGraphique.textContent = "Source : Frankfurter";
 
@@ -469,10 +697,11 @@ async function chargerGraphique() {
             return;
         }
 
+        points = [];
+        zone.hidden = true;
+
         messageGraphique.textContent =
             "Graphique temporairement indisponible.";
-
-        console.error(error);
     }
 }
 
@@ -480,9 +709,12 @@ boutonsPeriodes.forEach(function (bouton) {
     bouton.addEventListener("click", function () {
         boutonsPeriodes.forEach(function (element) {
             element.classList.remove("active");
+            element.setAttribute("aria-pressed", "false");
         });
 
         bouton.classList.add("active");
+        bouton.setAttribute("aria-pressed", "true");
+
         periode = Number(bouton.dataset.jours);
 
         chargerGraphique();
@@ -490,7 +722,11 @@ boutonsPeriodes.forEach(function (bouton) {
 });
 
 depart.addEventListener("change", chargerGraphique);
+
 arrivee.addEventListener("change", chargerGraphique);
+
 inverser.addEventListener("click", chargerGraphique);
+
+new ResizeObserver(dessinerGraphique).observe(zone);
 
 chargerGraphique();
