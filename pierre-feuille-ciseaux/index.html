@@ -35,7 +35,27 @@
             <p>Joueur : <span id="scoreJoueur">0</span></p>
             <p>Ordinateur : <span id="scoreOrdinateur">0</span></p>
 
+            <div id="confettis" aria-hidden="true"></div>
+            <p id="coupe"></p>
+            <p id="gagnant"></p>
             <button id="reinitialiser">Réinitialiser</button>
+        </section>
+        <section>
+            <h2>Historique des manches</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Manche</th>
+                        <th>Joueur</th>
+                        <th>Ordinateur</th>
+                        <th>Résultat</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historique">
+                </tbody>
+            </table>
         </section>
     </main>
 

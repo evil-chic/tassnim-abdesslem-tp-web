@@ -59,3 +59,155 @@ button {
         margin: 10px 0;
     }
 }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    border: 1px solid #839958;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #0A3323;
+    color: #F7F4D5;
+}
+
+td {
+    color: #0A3323;
+}
+
+@media (max-width: 600px) {
+
+    th,
+    td {
+        padding: 5px 2px;
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+    }
+}
+
+#gagnant {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #0A3323;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button {
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+button:hover:not(:disabled) {
+    transform: scale(1.08);
+    background-color: #0A3323;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+#reinitialiser:hover {
+    background-color: #839958;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#historique tr {
+    animation: apparition 0.5s;
+}
+
+#gagnant:not(:empty) {
+    animation: apparition 0.8s;
+}
+
+#coupe {
+    font-size: 4rem;
+    margin: 5px;
+}
+
+#coupe:not(:empty) {
+    animation: victoire 0.8s ease-out;
+}
+
+@keyframes victoire {
+    0% {
+        transform: scale(0) rotate(-30deg);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.3) rotate(10deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+#confettis {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    animation: tomber 3s linear forwards;
+}
+
+@keyframes tomber {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+#gagnant.defaite {
+    animation: vibration 0.5s;
+}
+
+@keyframes vibration {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25%,
+    75% {
+        transform: translateX(-8px);
+    }
+
+    50% {
+        transform: translateX(8px);
+    }
+}
