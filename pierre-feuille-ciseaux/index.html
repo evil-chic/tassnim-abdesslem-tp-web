@@ -1,65 +1,93 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" translate="no">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pierre Feuille Ciseaux</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pierre · Feuille · Ciseaux</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
-
-    <header>
-        <h1>Pierre Feuille Ciseaux</h1>
-    </header>
-
     <main>
-        <section>
-            <h2>Faites votre choix</h2>
+        <section class="arene" aria-labelledby="titre">
+            <header>
+                <h1 id="titre">Pierre <span>Feuille</span> Ciseaux</h1>
+                <p>Le premier à 5 points gagne</p>
+            </header>
 
-            <button id="pierre">Pierre</button>
-            <button id="feuille">Feuille</button>
-            <button id="ciseaux">Ciseaux</button>
+            <div class="duel">
+                <section class="camp joueur" aria-labelledby="nomJoueur">
+                    <h2 id="nomJoueur">Vous <strong id="scoreJoueur">0</strong></h2>
+                    <div class="medaillon">
+                        <span class="main" id="mainJoueur" aria-hidden="true">✊</span>
+                    </div>
+                    <p id="choixJoueur" class="etiquette">Prêt ?</p>
+                </section>
+
+                <span class="versus" aria-hidden="true">VS</span>
+
+                <section class="camp ordinateur" aria-labelledby="nomOrdinateur">
+                    <h2 id="nomOrdinateur">Ordi <strong id="scoreOrdinateur">0</strong></h2>
+                    <div class="medaillon">
+                        <span class="main" id="mainOrdinateur" aria-hidden="true">✊</span>
+                    </div>
+                    <p id="choixOrdinateur" class="etiquette">En attente</p>
+                </section>
+            </div>
         </section>
-        <section>
-            <h2>Résultat de la manche</h2>
 
-            <p>Votre choix : <span id="choixJoueur"></span></p>
-            <p>Choix de l'ordinateur : <span id="choixOrdinateur"></span></p>
-            <p id="resultat"></p>
-        </section>
-        <section>
-            <h2>Scores</h2>
+        <section class="commandes" aria-label="Jouer une manche">
+            <div aria-live="polite" aria-atomic="true">
+                <h2 id="resultat">À vous de jouer !</h2>
+                <p id="detail">Choisissez votre geste</p>
+            </div>
 
-            <p>Joueur : <span id="scoreJoueur">0</span></p>
-            <p>Ordinateur : <span id="scoreOrdinateur">0</span></p>
+            <div class="gestes">
+                <button type="button" data-choix="Pierre">
+                    <span aria-hidden="true">✊</span> Pierre
+                </button>
+                <button type="button" data-choix="Feuille">
+                    <span aria-hidden="true">✋</span> Feuille
+                </button>
+                <button type="button" data-choix="Ciseaux">
+                    <span aria-hidden="true">✌️</span> Ciseaux
+                </button>
+            </div>
 
-            <div id="confettis" aria-hidden="true"></div>
-            <p id="coupe"></p>
-            <p id="gagnant"></p>
-            <button id="reinitialiser">Réinitialiser</button>
-        </section>
-        <section>
-            <h2>Historique des manches</h2>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Manche</th>
-                        <th>Joueur</th>
-                        <th>Ordinateur</th>
-                        <th>Résultat</th>
-                    </tr>
-                </thead>
-
-                <tbody id="historique">
-                </tbody>
-            </table>
+            <div class="actions">
+                <button type="button" id="reinitialiser">↻ Rejouer</button>
+                <button type="button" id="ouvrirHistorique" aria-haspopup="dialog">
+                    ☷ Historique
+                </button>
+            </div>
         </section>
     </main>
 
-    <script src="js/script.js"></script>
+    <dialog id="journal" aria-labelledby="titreHistorique">
+        <!-- Avec method="dialog", le bouton Fermer ferme la fenêtre sans recharger la page. -->
+        <form method="dialog">
+            <h2 id="titreHistorique">Historique des manches</h2>
+            <button type="submit" aria-label="Fermer">×</button>
+        </form>
+
+        <p id="historiqueVide">Jouez votre première manche.</p>
+
+        <table id="tableau" hidden>
+            <thead>
+                <tr>
+                    <th scope="col">Manche</th>
+                    <th scope="col">Vous</th>
+                    <th scope="col">Ordi</th>
+                    <th scope="col">Résultat</th>
+                </tr>
+            </thead>
+            <tbody id="historique"></tbody>
+        </table>
+    </dialog>
+
+    <div id="confettis" aria-hidden="true"></div>
 </body>
 
 </html>

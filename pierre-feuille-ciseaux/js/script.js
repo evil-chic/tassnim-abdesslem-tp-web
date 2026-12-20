@@ -1,121 +1,184 @@
-let scoreJoueur = 0;
-let scoreOrdinateur = 0;
+const gestes = ["Pierre", "Feuille", "Ciseaux"];
+
+const symboles = {
+    Pierre: "✊",
+    Feuille: "✋",
+    Ciseaux: "✌️"
+};
+
+let pointsJoueur = 0;
+let pointsOrdinateur = 0;
 let numeroManche = 0;
 
-const choix = ["Pierre", "Feuille", "Ciseaux"];
-function jouer(choixJoueur) {
-    const choixOrdinateur = choix[Math.floor(Math.random() * 3)];
+const mainJoueur = document.getElementById("mainJoueur");
+const mainOrdinateur = document.getElementById("mainOrdinateur");
+const choixJoueur = document.getElementById("choixJoueur");
+const choixOrdinateur = document.getElementById("choixOrdinateur");
 
-    document.getElementById("choixJoueur").textContent = choixJoueur;
-    document.getElementById("choixOrdinateur").textContent = choixOrdinateur;
-    let resultat;
+const scoreJoueur = document.getElementById("scoreJoueur");
+const scoreOrdinateur = document.getElementById("scoreOrdinateur");
+const resultat = document.getElementById("resultat");
+const detail = document.getElementById("detail");
 
-    if (choixJoueur === choixOrdinateur) {
-        resultat = "Égalité !";
+const boutons = document.querySelectorAll("[data-choix]");
+const boutonRejouer = document.getElementById("reinitialiser");
+const boutonHistorique = document.getElementById("ouvrirHistorique");
+
+const journal = document.getElementById("journal");
+const tableau = document.getElementById("tableau");
+const historique = document.getElementById("historique");
+const historiqueVide = document.getElementById("historiqueVide");
+const confettis = document.getElementById("confettis");
+
+function determinerResultat(joueur, ordinateur) {
+    if (joueur === ordinateur) {
+        return "Égalité";
     }
-    else if (
-        (choixJoueur === "Pierre" && choixOrdinateur === "Ciseaux") ||
-        (choixJoueur === "Feuille" && choixOrdinateur === "Pierre") ||
-        (choixJoueur === "Ciseaux" && choixOrdinateur === "Feuille")
-    ) {
-        resultat = "Vous avez gagné !";
-        scoreJoueur++;
-    }
-    else {
-        resultat = "Vous avez perdu !";
-        scoreOrdinateur++;
+
+    if (joueur === "Pierre" && ordinateur === "Ciseaux") {
+        return "Gagné";
     }
 
-    document.getElementById("resultat").textContent = resultat;
-    document.getElementById("scoreJoueur").textContent = scoreJoueur;
-    document.getElementById("scoreOrdinateur").textContent = scoreOrdinateur;
-    numeroManche++;
+    if (joueur === "Feuille" && ordinateur === "Pierre") {
+        return "Gagné";
+    }
 
-    const historique = document.getElementById("historique");
+    if (joueur === "Ciseaux" && ordinateur === "Feuille") {
+        return "Gagné";
+    }
 
-    const ligne = historique.insertRow();
+    return "Perdu";
+}
+
+function afficherGestes(joueur, ordinateur) {
+    mainJoueur.textContent = symboles[joueur];
+    mainOrdinateur.textContent = symboles[ordinateur];
+
+    choixJoueur.textContent = joueur;
+    choixOrdinateur.textContent = ordinateur;
+}
+
+function ajouterHistorique(joueur, ordinateur, verdict) {
+    // La manche la plus récente apparaît en haut du tableau.
+    const ligne = historique.insertRow(0);
 
     ligne.insertCell().textContent = numeroManche;
-    ligne.insertCell().textContent = choixJoueur;
-    ligne.insertCell().textContent = choixOrdinateur;
-    ligne.insertCell().textContent = resultat;
+    ligne.insertCell().textContent = joueur;
+    ligne.insertCell().textContent = ordinateur;
+    ligne.insertCell().textContent = verdict;
 
-    if (scoreJoueur === 5 || scoreOrdinateur === 5) {
-
-        if (scoreJoueur === 5) {
-            document.getElementById("coupe").textContent = "🏆";
-            lancerConfettis();
-            document.getElementById("gagnant").textContent =
-                "Vous avez remporté la partie !";
-        } else {
-            document.getElementById("gagnant").classList.add("defaite");
-            document.getElementById("gagnant").textContent =
-                "L'ordinateur a remporté la partie !";
-        }
-
-        document.getElementById("pierre").disabled = true;
-        document.getElementById("feuille").disabled = true;
-        document.getElementById("ciseaux").disabled = true;
-    }
+    tableau.hidden = false;
+    historiqueVide.hidden = true;
 }
-document.getElementById("pierre").addEventListener("click", function () {
-    jouer("Pierre");
-});
 
-document.getElementById("feuille").addEventListener("click", function () {
-    jouer("Feuille");
-});
+function lancerConfettis() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
 
-document.getElementById("ciseaux").addEventListener("click", function () {
-    jouer("Ciseaux");
-});
-document.getElementById("reinitialiser").addEventListener("click", function () {
-    scoreJoueur = 0;
-    scoreOrdinateur = 0;
-    numeroManche = 0;
-    document.getElementById("historique").textContent = "";
+    const couleurs = ["#FFE349", "#57EBCC", "#C08AFF", "#FF75A0"];
 
-    document.getElementById("scoreJoueur").textContent = 0;
-    document.getElementById("scoreOrdinateur").textContent = 0;
+    for (let i = 0; i < 50; i++) {
+        const morceau = document.createElement("span");
 
-    document.getElementById("choixJoueur").textContent = "";
-    document.getElementById("choixOrdinateur").textContent = "";
-    document.getElementById("resultat").textContent = "";
-    document.getElementById("gagnant").textContent = "";
-    document.getElementById("coupe").textContent = "";
-    document.getElementById("confettis").textContent = "";
-    document.getElementById("gagnant").classList.remove("defaite");
+        morceau.className = "confetti";
+        morceau.style.backgroundColor = couleurs[i % couleurs.length];
+        morceau.style.left = Math.random() * 100 + "%";
+        morceau.style.animationDelay = Math.random() + "s";
 
-    document.getElementById("pierre").disabled = false;
-    document.getElementById("feuille").disabled = false;
-    document.getElementById("ciseaux").disabled = false;
-}); function lancerConfettis() {
-    const couleurs = [
-        "#0A3323",
-        "#839958",
-        "#F7F4D5",
-        "#D3968C",
-        "#105666"
-    ];
+        confettis.appendChild(morceau);
 
-    const zone = document.getElementById("confettis");
-
-    for (let i = 0; i < 80; i++) {
-        const confetti = document.createElement("span");
-
-        confetti.classList.add("confetti");
-
-        confetti.style.left = Math.random() * 100 + "%";
-
-        confetti.style.backgroundColor =
-            couleurs[Math.floor(Math.random() * couleurs.length)];
-
-        confetti.style.animationDelay = Math.random() * 2 + "s";
-
-        zone.appendChild(confetti);
-
-        confetti.addEventListener("animationend", function () {
-            confetti.remove();
+        morceau.addEventListener("animationend", function () {
+            morceau.remove();
         });
     }
 }
+
+function jouer(joueur) {
+    if (pointsJoueur >= 5 || pointsOrdinateur >= 5) {
+        return;
+    }
+
+    // Un seul tirage par manche garantit que la main affichée correspond au choix utilisé pour calculer le score.
+    const index = Math.floor(Math.random() * gestes.length);
+    const ordinateur = gestes[index];
+    const verdict = determinerResultat(joueur, ordinateur);
+
+    numeroManche++;
+    afficherGestes(joueur, ordinateur);
+
+    if (verdict === "Gagné") {
+        pointsJoueur++;
+        resultat.textContent = "Manche gagnée !";
+    } else if (verdict === "Perdu") {
+        pointsOrdinateur++;
+        resultat.textContent = "Manche perdue !";
+    } else {
+        resultat.textContent = "Égalité !";
+    }
+
+    scoreJoueur.textContent = pointsJoueur;
+    scoreOrdinateur.textContent = pointsOrdinateur;
+
+    detail.textContent = "Manche " + numeroManche +
+        " · Vous : " + joueur + " · Ordi : " + ordinateur;
+
+    ajouterHistorique(joueur, ordinateur, verdict);
+
+    const partieTerminee = pointsJoueur === 5 || pointsOrdinateur === 5;
+
+    for (const bouton of boutons) {
+        bouton.classList.toggle("choisi", bouton.dataset.choix === joueur);
+        bouton.disabled = partieTerminee;
+    }
+
+    if (pointsJoueur === 5) {
+        resultat.textContent = "🏆 Vous avez remporté la partie !";
+        lancerConfettis();
+    } else if (pointsOrdinateur === 5) {
+        resultat.textContent = "L’ordinateur a remporté la partie !";
+    }
+
+    if (partieTerminee) {
+        boutonRejouer.focus();
+    }
+}
+
+function reinitialiser() {
+    pointsJoueur = 0;
+    pointsOrdinateur = 0;
+    numeroManche = 0;
+
+    scoreJoueur.textContent = "0";
+    scoreOrdinateur.textContent = "0";
+
+    mainJoueur.textContent = symboles.Pierre;
+    mainOrdinateur.textContent = symboles.Pierre;
+    choixJoueur.textContent = "Prêt ?";
+    choixOrdinateur.textContent = "En attente";
+
+    resultat.textContent = "À vous de jouer !";
+    detail.textContent = "Choisissez votre geste";
+
+    historique.textContent = "";
+    confettis.textContent = "";
+    tableau.hidden = true;
+    historiqueVide.hidden = false;
+
+    for (const bouton of boutons) {
+        bouton.disabled = false;
+        bouton.classList.remove("choisi");
+    }
+}
+
+for (const bouton of boutons) {
+    bouton.addEventListener("click", function () {
+        jouer(bouton.dataset.choix);
+    });
+}
+
+boutonRejouer.addEventListener("click", reinitialiser);
+
+boutonHistorique.addEventListener("click", function () {
+    journal.showModal();
+});
