@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma liste de tâches</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <h1>Ma liste de tâches</h1>
+
+        <!-- Le formulaire permet d’ajouter une tâche avec le bouton ou la touche Entrée. -->
+        <form id="formulaire">
+            <label for="tache">Nouvelle tâche</label>
+            <input type="text" id="tache" placeholder="Ex. Réviser le cours de JavaScript" required>
+            <button type="submit">Ajouter</button>
+        </form>
+
+        <p id="erreur" role="alert"></p>
+        <!-- Les trois boutons permettent d’afficher toutes les tâches, les actives ou les terminées. -->
+        <div class="filtres" role="group" aria-label="Filtrer les tâches">
+            <button type="button" data-filtre="toutes" aria-pressed="true">Toutes</button>
+            <button type="button" data-filtre="actives" aria-pressed="false">Actives</button>
+            <button type="button" data-filtre="terminees" aria-pressed="false">Terminées</button>
+        </div>
+        <!-- JavaScript remplit cette liste selon le filtre sélectionné. -->
+        <ul id="listeTaches" aria-label="Liste des tâches"></ul>
+        <p id="compteur" aria-live="polite">0 tâche restante</p>
+    </main>
+</body>
+
+</html>

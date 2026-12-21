@@ -1,0 +1,220 @@
+/* Les couleurs du thème sont regroupées ici pour pouvoir les modifier facilement. */
+:root {
+    --fond: #faf7f5;
+    --papier: #fffdfc;
+    --texte: #382c35;
+    --rose: #85475f;
+    --rose-clair: #f4e3e9;
+    --bordure: #e3d4d9;
+    --sauge: #59745e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 48px 16px;
+    background: linear-gradient(150deg, #f5e7eb, var(--fond) 55%);
+    color: var(--texte);
+    font-family: Arial, sans-serif;
+}
+
+main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 36px;
+    background: var(--papier);
+    border: 1px solid var(--bordure);
+    border-top: 5px solid var(--rose);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px #50303e12;
+}
+
+h1 {
+    margin: 0 0 28px;
+    color: var(--rose);
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: normal;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    min-height: 40px;
+    padding: 8px 14px;
+    background: var(--papier);
+    color: var(--rose);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--rose-clair);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 3px;
+}
+
+#formulaire {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 9px;
+}
+
+#formulaire label {
+    grid-column: 1 / -1;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+input[type="text"] {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    color: var(--texte);
+    background: white;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+}
+
+button[type="submit"] {
+    background: var(--rose);
+    color: white;
+    border-color: var(--rose);
+}
+
+button[type="submit"]:hover {
+    background: #71384f;
+}
+
+#erreur {
+    color: #97334d;
+    font-size: 0.9rem;
+}
+
+#erreur:empty {
+    display: none;
+}
+
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 24px 0 12px;
+}
+
+.filtres button {
+    border-radius: 20px;
+    border-color: transparent;
+}
+
+.filtres button[aria-pressed="true"] {
+    background: var(--rose-clair);
+    color: #613047;
+    font-weight: bold;
+}
+
+#listeTaches {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#listeTaches li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 0;
+    border-top: 1px solid var(--bordure);
+}
+
+#listeTaches label {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+#listeTaches label span {
+    overflow-wrap: anywhere;
+}
+
+#listeTaches input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: var(--sauge);
+}
+
+/* Quand la case est cochée, on barre le texte placé juste après elle. */
+#listeTaches input:checked+span {
+    color: #62685f;
+    text-decoration: line-through;
+}
+
+#listeTaches form {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px;
+}
+
+#listeTaches form input {
+    flex: 1 1 180px;
+}
+
+#compteur {
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--bordure);
+    color: #6e5663;
+    font-size: 0.9rem;
+}
+
+/* Sur mobile, le texte de la tâche occupe une ligne et les boutons passent en dessous. */
+@media (max-width: 480px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    main {
+        padding: 22px 16px;
+    }
+
+    #listeTaches label {
+        flex-basis: 100%;
+    }
+}
+
+@keyframes petitRebond {
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+/* Le petit rebond est activé si l’utilisateur autorise les animations. */
+@media (prefers-reduced-motion: no-preference) {
+    #listeTaches label:active span {
+        transform: scale(0.98);
+    }
+
+
+    #listeTaches input:checked+span {
+        animation: petitRebond 220ms ease-out;
+    }
+}
