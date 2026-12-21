@@ -72,6 +72,7 @@ function ajouterHistorique(joueur, ordinateur, verdict) {
 }
 
 function lancerConfettis() {
+    // On évite les confettis si l’utilisateur a demandé à réduire les animations.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         return;
     }
@@ -82,12 +83,13 @@ function lancerConfettis() {
         const morceau = document.createElement("span");
 
         morceau.className = "confetti";
+        // Le modulo permet de reprendre la première couleur après la dernière.
         morceau.style.backgroundColor = couleurs[i % couleurs.length];
         morceau.style.left = Math.random() * 100 + "%";
         morceau.style.animationDelay = Math.random() + "s";
 
         confettis.appendChild(morceau);
-
+        // On retire chaque confetti de la page dès que sa chute est terminée.
         morceau.addEventListener("animationend", function () {
             morceau.remove();
         });
@@ -128,6 +130,7 @@ function jouer(joueur) {
     const partieTerminee = pointsJoueur === 5 || pointsOrdinateur === 5;
 
     for (const bouton of boutons) {
+        // Seul le bouton dont le data-choix correspond au geste du joueur garde la classe « choisi ».
         bouton.classList.toggle("choisi", bouton.dataset.choix === joueur);
         bouton.disabled = partieTerminee;
     }

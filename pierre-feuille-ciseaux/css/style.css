@@ -52,6 +52,7 @@ main {
     align-content: space-evenly;
     gap: clamp(24px, 4vh, 54px);
     padding: clamp(22px, 4vh, 50px) 12px 32px;
+    /* Les couleurs changent près de 50 % pour tracer une séparation diagonale entre les deux camps. */
     background: linear-gradient(110deg,
             #24b2bd 0%, #65f0ce 49.2%,
             var(--encre) 49.3%, var(--encre) 49.8%,
@@ -60,6 +61,7 @@ main {
     border-bottom: 5px solid var(--encre);
 }
 
+/* Ces deux calques dessinent les pois et les rayons derrière le jeu. Les clics passent à travers. */
 .arene::before,
 .arene::after {
     content: "";
@@ -117,6 +119,7 @@ header p {
 
 .duel {
     display: grid;
+    /* Le centre réserve 18 % au « VS ». Les deux camps se partagent le reste à parts égales. */
     grid-template-columns: minmax(0, 1fr) 18% minmax(0, 1fr);
     align-items: center;
     width: min(100%, 900px);
@@ -160,6 +163,7 @@ header p {
 .medaillon {
     display: grid;
     place-items: center;
+    /* Le médaillon s’adapte à la largeur et à la hauteur de l’écran, entre 84 et 230 pixels. */
     width: clamp(84px, min(31vw, 27vh), 230px);
     aspect-ratio: 1;
     border-radius: 50%;
@@ -268,6 +272,7 @@ header p {
     transform: translateY(2px);
 }
 
+/* Le bouton se soulève au survol uniquement si l’appareil permet de le survoler. */
 @media (hover: hover) {
     .gestes button:hover:enabled {
         transform: translateY(-3px);
@@ -368,6 +373,7 @@ th {
     animation: tomber 2.3s linear forwards;
 }
 
+/* Chaque confetti descend au-delà du bas de l’écran en faisant deux tours. */
 @keyframes tomber {
     to {
         transform: translateY(110vh) rotate(720deg);

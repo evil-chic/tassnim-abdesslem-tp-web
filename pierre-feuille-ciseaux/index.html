@@ -39,11 +39,12 @@
         </section>
 
         <section class="commandes" aria-label="Jouer une manche">
+            <!-- Le lecteur d’écran annonce ensemble le résultat et le détail de la manche dès qu’une pause le permet. -->
             <div aria-live="polite" aria-atomic="true">
                 <h2 id="resultat">À vous de jouer !</h2>
                 <p id="detail">Choisissez votre geste</p>
             </div>
-
+            <!-- JavaScript lit data-choix sur le bouton cliqué pour savoir quel geste jouer. -->
             <div class="gestes">
                 <button type="button" data-choix="Pierre">
                     <span aria-hidden="true">✊</span> Pierre
