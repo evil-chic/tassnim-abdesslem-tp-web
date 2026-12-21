@@ -144,6 +144,7 @@ function afficherHistorique() {
 }
 
 function enregistrerConversion() {
+    // Chaque nouvelle saisie relance le délai de 800 ms pour éviter d’enregistrer chaque chiffre tapé.
     clearTimeout(delaiHistorique);
 
     delaiHistorique = setTimeout(function () {
@@ -152,7 +153,7 @@ function enregistrerConversion() {
         if (isNaN(valeur) || valeur <= 0) {
             return;
         }
-
+        // On convertit d’abord le montant en dinars, puis on le divise par le prix en dinars de la devise d’arrivée.
         const conversion = valeur * taux[depart.value] / taux[arrivee.value];
 
         const texte = valeur + " " + depart.value +
@@ -220,7 +221,8 @@ async function chargerTaux() {
             if (!Number.isFinite(valeur) || valeur <= 0) {
                 throw new Error();
             }
-
+            // L’API indique combien d’unités de devise vaut 1 TND.
+            // On inverse ce taux pour obtenir le prix d’une unité en dinars.
             nouveauxTaux[devise] = 1 / valeur;
         }
 
@@ -305,7 +307,8 @@ function dessinerGraphique() {
 
     const premiereDate = Date.parse(points[0].date);
     const derniereDate = Date.parse(points[points.length - 1].date);
-
+    // La date détermine la position horizontale du point.
+    // Pour la hauteur, on inverse le calcul car l’axe vertical du canvas descend vers le bas.
     function positionX(point) {
         return gauche +
             (Date.parse(point.date) - premiereDate) /
@@ -519,7 +522,7 @@ function survolerGraphique(event) {
 
     const debut = Date.parse(points[0].date);
     const fin = Date.parse(points[points.length - 1].date);
-
+    // On transforme la position du pointeur en date, puis on cherche le relevé le plus proche.
     const dateRecherchee = debut + position * (fin - debut);
 
     let index = 0;
@@ -564,7 +567,8 @@ courbe.addEventListener("keydown", function (event) {
 async function chargerGraphique() {
     const source = depart.value;
     const destination = arrivee.value;
-
+    // Si l’utilisateur change de devise ou de période, on annule l’ancienne requête
+    // pour éviter qu’une réponse tardive affiche le mauvais graphique.
     if (requeteGraphique) {
         requeteGraphique.abort();
     }
@@ -602,7 +606,8 @@ async function chargerGraphique() {
         const dateFin = fin.toISOString().slice(0, 10);
 
         const url = `https://api.frankfurter.dev/v2/rates?from=${dateDebut}&to=${dateFin}&base=${source}&quotes=${destination}`;
-
+        // Chaque paire de devises et chaque période ont leur propre cache.
+        // Pendant 24 heures, on peut réafficher ces données sans rappeler l’API.
         const cleCache = `graphique_${source}_${destination}_${periode}`;
 
         let donnees;

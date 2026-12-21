@@ -140,6 +140,8 @@ select:focus {
 
 .devises {
     display: grid;
+    /* Les deux champs de devises se partagent la largeur disponible.
+   La colonne centrale garde juste la place du bouton d’inversion. */
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: end;
     gap: clamp(6px, 2vw, 15px);
@@ -205,6 +207,8 @@ footer {
     text-align: center;
 }
 
+/* Si le résultat, le taux et l’erreur sont vides et que le bouton Copier
+   est masqué, on retire les espacements et la bordure du bloc. */
 .conversion:has(#resultat:empty):has(#erreur:empty):has(#tauxChange:empty):has(#copier[hidden]) {
     margin: 0;
     padding: 0;
@@ -316,6 +320,7 @@ footer {
 .zone-graphique {
     position: relative;
     width: 100%;
+    /* La hauteur du graphique suit la largeur de l’écran, entre 190 et 240 pixels. */
     height: clamp(190px, 48vw, 240px);
 }
 
@@ -434,6 +439,7 @@ button:active:enabled,
 }
 
 @keyframes pulsation {
+
     0%,
     100% {
         box-shadow: 0 0 4px var(--success);
@@ -474,6 +480,7 @@ button:active:enabled,
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -481,10 +488,12 @@ button:active:enabled,
         transition: none !important;
     }
 }
+
 #courbe {
     display: block;
     width: 100%;
     height: 100%;
+    /* Sur mobile, on peut faire défiler la page verticalement même si le geste commence sur la courbe. */
     touch-action: pan-y;
     cursor: crosshair;
 }
@@ -498,6 +507,7 @@ button:active:enabled,
 #infoTaux {
     font-size: 0.9rem;
     font-weight: 500;
+    /* Chaque chiffre occupe la même largeur pour stabiliser l’affichage quand le taux change. */
     font-variant-numeric: tabular-nums;
     color: var(--cream);
     margin: 15px 0 0;
