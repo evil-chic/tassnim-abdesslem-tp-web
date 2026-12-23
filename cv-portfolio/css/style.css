@@ -1,0 +1,1037 @@
+
+:root {
+    --background: #F8F3EB;
+    --surface: #FFFFFF;
+    --beige: #E5D4C3;
+    --nude: #B58D70;
+    --primary: #783D50;
+    --primary-hover: #602D3E;
+    --text: #30232A;
+    --muted: #74656B;
+    --border: #E5D4C3;
+    --shadow: 0 10px 35px rgba(48, 35, 42, 0.08);
+    --radius: 20px;
+}
+
+/* Variables utilisées pour le mode sombre */
+
+body.dark-mode {
+    --background: #21191E;
+    --surface: #30232A;
+    --beige: #49343E;
+    --nude: #D6B398;
+    --primary: #E5A9BC;
+    --primary-hover: #F2C5D3;
+    --text: #F8F3EB;
+    --muted: #D1C0C7;
+    --border: #59414C;
+    --shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+
+/* 2. Réinitialisation et styles généraux*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.8;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.3;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+
+/* 3. Barre de navigation */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: auto;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary);
+    letter-spacing: -2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    position: relative;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Soulignement animé des liens */
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+#theme-toggle,
+.menu-toggle {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background-color: var(--background);
+    color: var(--primary);
+    font-size: 1.3rem;
+    transition: transform 0.3s;
+}
+
+#theme-toggle:hover {
+    transform: rotate(15deg);
+}
+
+.menu-toggle {
+    display: none;
+}
+
+
+/*  4. Section d'accueil */
+
+.hero {
+    max-width: 1400px;
+    min-height: 85vh;
+    margin: auto;
+    padding: 90px 7%;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.hero-content {
+    animation: fade-in 0.8s ease;
+}
+
+.subtitle {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: normal;
+    letter-spacing: -3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--primary);
+    font-style: italic;
+}
+
+.hero h2 {
+    font-family: Arial, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.hero p {
+    max-width: 620px;
+    color: var(--muted);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+
+/* 5. Boutons  */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 25px;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    background-color: var(--primary);
+    color: var(--background);
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s,
+                background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--background);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary);
+    color: var(--background);
+}
+
+
+/*  6. Photo de profil*/
+
+.hero-image {
+    position: relative;
+    max-width: 380px;
+    width: 100%;
+    margin: auto;
+    isolation: isolate;
+    animation: fade-in 1.2s ease;
+}
+
+/* Cadre décoratif derrière la photo */
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    inset: 20px -20px -20px 20px;
+    border: 2px solid var(--nude);
+    border-radius: 180px 180px 20px 20px;
+    z-index: -1;
+}
+
+.hero-image img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 180px 180px 20px 20px;
+    background-color: var(--beige);
+    box-shadow: var(--shadow);
+}
+
+
+/* 7. Styles communs aux sections */
+
+.section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 85px 6%;
+}
+
+.section + .section {
+    border-top: 1px solid var(--border);
+}
+
+.section-label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.section > h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: normal;
+    margin-bottom: 40px;
+}
+
+.section > h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3px;
+    background-color: var(--nude);
+    margin-top: 18px;
+}
+
+
+/*  8. Formation académique */
+
+.timeline {
+    position: relative;
+    border-left: 2px solid var(--nude);
+    padding-left: 35px;
+    margin-left: 12px;
+}
+
+.timeline-item {
+    position: relative;
+    background-color: var(--surface);
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* Point décoratif sur la chronologie */
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 35px;
+    left: -43px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    border: 3px solid var(--background);
+}
+
+.date {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.timeline-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.timeline-item h4 {
+    color: var(--muted);
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.timeline-item p {
+    margin-bottom: 0;
+}
+
+
+/*  9. Expériences et stages*/
+
+.experience-card {
+    padding: 35px;
+    border-radius: var(--radius);
+    border-left: 4px solid var(--primary);
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.experience-card h3 {
+    color: var(--primary);
+    margin-bottom: 18px;
+}
+
+
+/*  10. Compétences et langues */
+
+/* Utilisation de CSS Grid pour les cartes */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.skill-card {
+    background-color: var(--surface);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.skill-card h3 {
+    color: var(--primary);
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+}
+
+/* Utilisation de Flexbox pour les étiquettes */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.tags li {
+    background-color: var(--beige);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.tags li:hover {
+    transform: translateY(-3px);
+    background-color: var(--primary);
+    color: var(--background);
+}
+
+.language-list {
+    list-style: none;
+}
+
+.language-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.language-list li:last-child {
+    border-bottom: none;
+}
+
+
+/* 11. Projets d'innovation*/
+
+.innovation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.featured {
+    border-top: 4px solid var(--primary);
+    padding: 35px;
+}
+
+.project-status {
+    align-self: flex-start;
+    padding: 5px 13px;
+    background-color: var(--beige);
+    color: var(--text);
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.featured h3 {
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.featured h4 {
+    margin-bottom: 18px;
+    color: var(--muted);
+}
+
+.innovation-list {
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+.innovation-list li {
+    margin-bottom: 12px;
+}
+
+.innovation-list li::marker {
+    color: var(--primary);
+}
+
+.project-role {
+    background-color: var(--background);
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: auto;
+    margin-bottom: 0;
+}
+
+
+/* 12. Mini-projets web */
+
+.projects-subtitle {
+    font-size: 1.8rem;
+    margin: 55px 0 25px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.project-number {
+    font-family: Georgia, serif;
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.projects-grid h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.projects-grid p {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.projects-grid a {
+    margin-top: auto;
+    padding-top: 15px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+
+/*  13. Certifications */
+
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.certificate-card {
+    padding: 25px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+}
+
+.certificate-card:hover {
+    transform: translateY(-5px);
+}
+
+.certificate-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background-color: var(--background);
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.certificate-card h3 {
+    color: var(--primary);
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.certificate-card p {
+    margin-bottom: 5px;
+}
+
+.certificate-card span {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+
+/* 14. Centres d'intérêt */
+
+#interets > p {
+    max-width: 850px;
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+
+/* 15. Contact et formulaire */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.contact-info h3 {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.contact-info a {
+    overflow-wrap: anywhere;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.social-links a {
+    border: 1px solid var(--primary);
+    padding: 9px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.social-links a:hover {
+    background-color: var(--primary);
+    color: var(--background);
+}
+
+#contact-form {
+    background-color: var(--surface);
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--background);
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(120, 61, 80, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--muted);
+}
+
+#contact-form .btn {
+    width: 100%;
+}
+
+/* Messages de validation du formulaire */
+
+.error {
+    display: block;
+    color: #B42336;
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+.dark-mode .error {
+    color: #FF9DAA;
+}
+
+.form-group .invalid {
+    border-color: #B42336;
+}
+
+#form-status {
+    font-size: 0.85rem;
+    margin-top: 15px;
+    color: var(--primary);
+}
+
+
+/*  16. Pied de page */
+
+.footer {
+    background-color: #30232A;
+    color: #F8F3EB;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.footer p {
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+
+.footer p:last-child {
+    color: #D6B398;
+}
+
+
+/* 17. Bouton retour en haut */
+
+#back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: var(--background);
+    font-size: 1.5rem;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: opacity 0.3s, transform 0.3s,
+                visibility 0.3s;
+    z-index: 999;
+}
+
+/* Classe ajoutée dynamiquement en JavaScript */
+
+#back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#back-to-top:hover {
+    transform: translateY(-4px);
+}
+
+
+/* 18. Animations */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation des compétences au défilement */
+
+.skill-card.animate {
+    animation: fade-in 0.7s ease both;
+}
+
+
+/* 19. Responsive design : tablettes*/
+
+@media (max-width: 1000px) {
+
+    .hero {
+        gap: 40px;
+        padding: 70px 6%;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 0.8rem;
+    }
+
+    .contact-grid {
+        gap: 30px;
+    }
+}
+
+
+/* 20. Responsive design : mobiles*/
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 12px 5%;
+        gap: 12px;
+    }
+
+    .logo {
+        margin-right: auto;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Menu mobile ouvert avec JavaScript */
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 5%;
+        background-color: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 0;
+        font-size: 0.95rem;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        text-align: center;
+        padding: 50px 7% 70px;
+    }
+
+    .hero-image {
+        grid-row: 1;
+        max-width: 240px;
+    }
+
+    .hero h1 {
+        font-size: 3.2rem;
+        letter-spacing: -2px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .subtitle {
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .innovation-grid,
+    .certificates-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured {
+        padding: 25px;
+    }
+
+    .contact-info h3 {
+        font-size: 1.7rem;
+    }
+
+    #contact-form {
+        padding: 25px;
+    }
+}
+
+
+/* Petits écrans */
+
+@media (max-width: 480px) {
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 2.7rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-image::before {
+        inset: 12px -12px -12px 12px;
+    }
+
+    .timeline {
+        padding-left: 22px;
+        margin-left: 8px;
+    }
+
+    .timeline-item {
+        padding: 22px;
+    }
+
+    .timeline-item::before {
+        left: -30px;
+    }
+
+    .project-card,
+    .experience-card,
+    .skill-card {
+        padding: 22px;
+    }
+
+    #back-to-top {
+        width: 40px;
+        height: 40px;
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+
+/* 21. Accessibilité des animations */
+
+/* Respect des préférences de l'utilisateur */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* Adaptation de la navigation aux écrans intermédiaires */
+
+@media (min-width: 769px) {
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 18px;
+    }
+}
