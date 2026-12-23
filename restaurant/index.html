@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Élysée - Restaurant gastronomique</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- En-tête et navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="#accueil" class="logo">Maison Élysée</a>
+
+            <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="menu">
+                ☰
+            </button>
+
+            <ul class="menu" id="menu">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#carte">Notre carte</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#reservation">Réservation</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Section accueil -->
+        <section id="accueil" class="hero">
+            <div class="hero-content">
+                <p class="subtitle">Restaurant gastronomique</p>
+                <h1>Maison Élysée</h1>
+                <p>L'art du goût, l'élégance à chaque bouchée.</p>
+                <a href="#reservation" class="btn">Réserver une table</a>
+                <a href="#carte" class="btn-outline">Découvrir la carte</a>
+            </div>
+        </section>
+
+        <!-- Section carte des plats -->
+        <section id="carte" class="carte">
+            <p class="subtitle">Une expérience culinaire unique</p>
+            <h2>Notre carte</h2>
+            <p>Découvrez une sélection de plats préparés avec passion.</p>
+
+            <!-- Boutons de filtrage -->
+            <div class="filtres">
+                <button class="filtre actif" data-categorie="tous">
+                    Tous
+                </button>
+                <button class="filtre" data-categorie="entree">
+                    Entrées
+                </button>
+                <button class="filtre" data-categorie="plat">
+                    Plats principaux
+                </button>
+                <button class="filtre" data-categorie="dessert">
+                    Desserts
+                </button>
+            </div>
+
+            <!-- Grille des plats -->
+            <div class="plats-grid">
+
+                <article class="plat-card" data-categorie="entree">
+                    <img src="images/burrata.jpeg" alt="Burrata et tomates cerises">
+                    <div class="plat-info">
+                        <span class="categorie">Entrée</span>
+                        <h3>Burrata crémeuse</h3>
+                        <p>Tomates cerises, basilic frais et huile d'olive.</p>
+                        <span class="prix">28 DT</span>
+                    </div>
+                </article>
+
+                <article class="plat-card" data-categorie="entree">
+                    <img src="images/salade.jpeg" alt="Salade de crevettes">
+                    <div class="plat-info">
+                        <span class="categorie">Entrée</span>
+                        <h3>Salade de crevettes</h3>
+                        <p>Crevettes grillées, avocat et vinaigrette citronnée.</p>
+                        <span class="prix">32 DT</span>
+                    </div>
+                </article>
+
+                <article class="plat-card" data-categorie="plat">
+                    <img src="images/filet.jpeg" alt="Filet de bœuf et légumes">
+                    <div class="plat-info">
+                        <span class="categorie">Plat principal</span>
+                        <h3>Filet de bœuf</h3>
+                        <p>Filet tendre, légumes de saison et sauce au poivre.</p>
+                        <span class="prix">65 DT</span>
+                    </div>
+                </article>
+
+                <article class="plat-card" data-categorie="plat">
+                    <img src="images/saumon.jpeg" alt="Saumon grillé">
+                    <div class="plat-info">
+                        <span class="categorie">Plat principal</span>
+                        <h3>Saumon grillé</h3>
+                        <p>Saumon, purée maison et sauce au citron.</p>
+                        <span class="prix">58 DT</span>
+                    </div>
+                </article>
+
+                <article class="plat-card" data-categorie="dessert">
+                    <img src="images/fondant.jpeg" alt="Fondant au chocolat">
+                    <div class="plat-info">
+                        <span class="categorie">Dessert</span>
+                        <h3>Fondant au chocolat</h3>
+                        <p>Cœur fondant au chocolat et glace à la vanille.</p>
+                        <span class="prix">22 DT</span>
+                    </div>
+                </article>
+
+                <article class="plat-card" data-categorie="dessert">
+                    <img src="images/cheesecake.jpeg" alt="Cheesecake aux fruits rouges">
+                    <div class="plat-info">
+                        <span class="categorie">Dessert</span>
+                        <h3>Cheesecake gourmand</h3>
+                        <p>Cheesecake crémeux et coulis de fruits rouges.</p>
+                        <span class="prix">24 DT</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Section à propos -->
+        <section id="apropos" class="apropos">
+            <img src="images/restaurant.jpeg" alt="Intérieur élégant du restaurant Maison Élysée">
+
+            <div class="apropos-texte">
+                <p class="subtitle">Notre histoire</p>
+                <h2>Une passion pour la gastronomie</h2>
+
+                <p>
+                    Maison Élysée est née d'une passion pour la cuisine
+                    raffinée et les moments de partage.
+                </p>
+
+                <p>
+                    Notre concept associe des produits de qualité,
+                    des recettes créatives et une ambiance chaleureuse
+                    pour offrir une expérience inoubliable.
+                </p>
+
+                <a href="#reservation" class="btn">
+                    Vivre l'expérience
+                </a>
+            </div>
+        </section>
+
+        <!-- Formulaire de réservation -->
+        <section id="reservation" class="reservation">
+            <p class="subtitle">Votre moment d'exception</p>
+            <h2>Réserver une table</h2>
+            <p>Planifiez votre prochaine expérience gastronomique.</p>
+
+            <form id="reservation-form" novalidate>
+
+                <div class="champ">
+                    <label for="nom">Nom complet</label>
+                    <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+                    <small class="erreur" id="erreur-nom"></small>
+                </div>
+
+                <div class="champ">
+                    <label for="email">Adresse email</label>
+                    <input type="email" id="email" name="email" placeholder="Votre email" required>
+                    <small class="erreur" id="erreur-email"></small>
+                </div>
+
+                <div class="champ">
+                    <label for="date">Date de réservation</label>
+                    <input type="date" id="date" name="date" required>
+                    <small class="erreur" id="erreur-date"></small>
+                </div>
+
+                <div class="champ">
+                    <label for="heure">Heure</label>
+                    <select id="heure" name="heure" required>
+                        <option value="">Choisir une heure</option>
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="19:00">19:00</option>
+                        <option value="20:00">20:00</option>
+                        <option value="21:00">21:00</option>
+                        <option value="22:00">22:00</option>
+                    </select>
+                    <small class="erreur" id="erreur-heure"></small>
+                </div>
+
+                <div class="champ">
+                    <label for="personnes">Nombre de personnes</label>
+                    <input type="number" id="personnes" name="personnes" min="1" max="10"
+                        placeholder="Nombre de personnes" required>
+                    <small class="erreur" id="erreur-personnes"></small>
+                </div>
+
+                <div class="champ">
+                    <label for="message">Demande particulière (facultatif)</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Anniversaire, allergies..."></textarea>
+                </div>
+
+                <button type="submit" class="btn">
+                    Confirmer la réservation
+                </button>
+
+                <p id="confirmation" role="status"></p>
+
+            </form>
+
+
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer id="contact">
+        <div class="footer-content">
+
+            <div>
+                <h2>Maison Élysée</h2>
+                <p>L'art du goût et de l'élégance.</p>
+            </div>
+
+            <div>
+                <h3>Horaires</h3>
+                <p>Tous les jours</p>
+                <p>12h00 - 15h00</p>
+                <p>19h00 - 23h00</p>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>Les Berges du Lac, Tunis</p>
+                <p>+216 75 123 456</p>
+                <p>contact@maison-elysee.example</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Maison Élysée - Restaurant fictif</p>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>
